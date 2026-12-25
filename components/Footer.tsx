@@ -9,25 +9,25 @@ export default function Footer() {
         <p>2026 &copy; ASWIN SANKAR TK</p>
       </div>
       <div className="flex gap-6 md:gap-7 lg:gap-8 items-center">
-        <Link href={"mailto:aswinsankartk@gmail.com"}>
+        <Link href={"mailto:aswinsankartk@gmail.com"} aria-label="Email Aswin">
           <IoMdMail
             size={19}
             className="text-brown md:size-6 hover:scale-101 active:scale-98 hover:text-tan transition-all"
           />
         </Link>
-        <Link href={"https://linkedin.com/in/aswinsankartk"}>
+        <Link href={"https://linkedin.com/in/aswinsankartk"} aria-label="Aswin on LinkedIn">
           <FaLinkedin
             size={19}
             className="text-brown md:size-6 hover:scale-101 active:scale-98 hover:text-tan transition-all"
           />
         </Link>
-        <Link href={"https://github.com/aswinsankartk"}>
+        <Link href={"https://github.com/aswinsankartk"} aria-label="Aswin on GitHub">
           <FaGithub
             size={18}
             className="text-brown md:size-6 hover:scale-101 active:scale-98 hover:text-tan transition-all"
           />
         </Link>
-        <Link href={"https://x.com/aswinsankartk"}>
+        <Link href={"https://x.com/aswinsankartk"} aria-label="Aswin on X">
           <FaXTwitter
             size={18}
             className="text-brown md:size-6 hover:scale-101 active:scale-98 hover:text-tan transition-all"

@@ -6,6 +6,7 @@ import Projects from "@/components/Projects";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import Experience from "@/components/Experience";
+import PixelTrail from "@/components/fancy/background/pixel-trail";
 
 export default function Home() {
   const jsonLd = {
@@ -23,15 +24,22 @@ export default function Home() {
           __html: JSON.stringify(jsonLd),
         }}
       />
-      <main className="overflow-hidden selection:bg-selection-yellow bg-sand ">
-        <Navbar />
-        <Hero />
-        <About />
-        <Projects />
-        <Experience />
-        <Skills />
-        <Contact />
-        <Footer />
+      <main className="relative isolate overflow-hidden selection:bg-selection-yellow bg-sand">
+        <PixelTrail
+          pixelSize={24}
+          fadeDuration={500}
+          pixelClassName="bg-yellow"
+        />
+        <div className="relative z-10">
+          <Navbar />
+          <Hero />
+          <About />
+          <Projects />
+          <Experience />
+          <Skills />
+          <Contact />
+          <Footer />
+        </div>
       </main>
     </>
   );

@@ -38,7 +38,7 @@ export default function Navbar() {
   const buttonRef = useRef<HTMLButtonElement>(null);
 
   return (
-    <header className="transition-all ease-in-out  bg-sand fixed z-11 w-full py-2 px-3 md:px-4 md:py-3 flex justify-between items-center border-b border-border-sand lg:shadow-2xs">
+    <header className="transition-all ease-in-out bg-sand fixed top-0 left-0 z-11 w-full py-2 px-3 md:px-4 md:py-3 flex justify-between items-center border-b border-border-sand lg:shadow-2xs">
       <Link
         href="#"
         aria-label="Aswin Sankar TK Logo"
@@ -50,7 +50,6 @@ export default function Navbar() {
         />
         <h3 className="font-barlowcondensed font-bold text-brown text-2xl mx-1 md:text-3xl">
           ASWIN SANKAR TK
-          <span className="text-xs text-yellow ml-0.5 md:text-lg">&#9632;</span>
         </h3>
       </Link>
       <nav>

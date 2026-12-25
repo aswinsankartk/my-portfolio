@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { IoIosArrowDropright } from "react-icons/io";
 import { FaArrowRight } from "react-icons/fa";
+import KineticTextReveal from "./KineticTextReveal";
 type ProjectProps = {
-  title: String;
-  demo: String;
-  slogan: String;
-  description: String;
+  title: string;
+  demo?: string;
+  slogan: string;
+  description: string;
   techs: string[];
-  repository: String;
+  repository: string;
 };
 export default function Project({
   title,
@@ -19,15 +20,21 @@ export default function Project({
 }: ProjectProps) {
   return (
     <div className="font-manrope lg:w-3xl lg:flex lg:flex-col">
-      <Link href={`${demo}`}>
+      {demo ? (
+        <Link href={demo}>
+          <h3 className="font-barlowcondensed font-bold text-brown text-3xl md:text-4xl lg:text-5xl pt-4 lg:pt-0 flex items-center">
+            <KineticTextReveal text={title} />{" "}
+            <IoIosArrowDropright
+              size={20}
+              className="ml-2 lg:size-8 md:size-7 hover:text-tan"
+            />
+          </h3>
+        </Link>
+      ) : (
         <h3 className="font-barlowcondensed font-bold text-brown text-3xl md:text-4xl lg:text-5xl pt-4 lg:pt-0 flex items-center">
-          {title}{" "}
-          <IoIosArrowDropright
-            size={20}
-            className="ml-2 lg:size-8 md:size-7 hover:text-tan"
-          />
+          <KineticTextReveal text={title} />
         </h3>
-      </Link>
+      )}
 
       <p className="font-bold text-tan lg:text-2xl lg:mt-1 md:text-lg">
         {slogan}
@@ -48,6 +55,7 @@ export default function Project({
       <Link
         href={`${repository}`}
         target="_blank"
+        aria-label={`View ${title} project repository`}
         className="w-44 flex gap-5 items-center pt-3 pb-4 md:mb-3 md:text-[1rem] font-black text-sm lg:text-lg text-tan hover:scale-101 active:scale-98 hover:text-brown transition-all"
       >
         <p>VIEW PROJECT</p>

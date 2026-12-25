@@ -1,6 +1,7 @@
 import { FaArrowRight, FaCalendarAlt } from "react-icons/fa";
 import Link from "next/link";
 import SectionTitle from "./SectionTitle";
+import KineticTextReveal from "./KineticTextReveal";
 
 export default function Experience() {
   return (
@@ -8,10 +9,10 @@ export default function Experience() {
       id="experience"
       className="md:px-15 md:py-8 px-8 py-6 xl:px-40 xl:py-9 lg:px-30 lg:py-7 border-b border-border-sand"
     >
-      <SectionTitle counter={"04"} text={"EXPERIENCE"} />
+      <SectionTitle text={"EXPERIENCE"} />
       <div className="flex flex-col gap-3 mb-2 px-4 lg:px-6">
         <h3 className="font-barlowcondensed font-bold text-3xl md:text-4xl lg:text-5xl text-brown pt-4">
-          MERN STACK INTERN
+          <KineticTextReveal text="MERN STACK INTERN" />
         </h3>
         <p className="font-bold font-manrope md:text-lg text-sm">
           Codec Technologies
@@ -22,6 +23,7 @@ export default function Experience() {
             April - May, 2026
           </span>
           <Link
+            aria-label="View Codec Technologies internship details"
             href={
               "https://codectechnologies.in/courses/1-month-mern-stack-developer-internship/"
             }
