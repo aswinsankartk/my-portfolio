@@ -4,8 +4,8 @@ import KineticTextReveal from "./KineticTextReveal";
 export default function Hero() {
   return (
     <section
-      id="Hero"
-      className="transition-all mt-20 flex-col xl:px-40 xl:py-9 lg:px-30 md:py-5 lg:py-7 md:px-15  overflow-hidden border-b border-border-sand px-8 relative h-163 md:h-175"
+      id="home"
+      className="anchor-section mt-20 flex-col xl:px-40 xl:py-9 lg:px-30 md:py-5 lg:py-7 md:px-15  overflow-hidden border-b border-border-sand px-8 relative h-163 md:h-175"
     >
       <div className="w-full font-extrabold font-manrope justify-start gap-10  lg:text-xl text-tan flex md:text-lg">
         <span>SOFTWARE DEVELOPER</span>
@@ -20,7 +20,7 @@ export default function Hero() {
         </p>
         <div className="flex gap-7 items-center font-manrope  font-black text-md text-tan mt-9 lg:text-lg">
           <p>SCROLL TO EXPLORE</p>
-          <FaArrowDown className="animate-bounce" />
+          <FaArrowDown className="animate-bounce motion-reduce:animate-none" />
         </div>
       </div>
       <AvatarReveal

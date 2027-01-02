@@ -3,6 +3,7 @@ import Hero from "@/components/Hero";
 import About from "@/components/About";
 import Skills from "@/components/Skills";
 import Projects from "@/components/Projects";
+import Photography from "@/components/Photography";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import Experience from "@/components/Experience";
@@ -24,6 +25,7 @@ export default function Home() {
           __html: JSON.stringify(jsonLd),
         }}
       />
+      <Navbar />
       <main className="relative isolate overflow-hidden selection:bg-selection-yellow bg-sand">
         <PixelTrail
           pixelSize={24}
@@ -31,16 +33,16 @@ export default function Home() {
           pixelClassName="bg-yellow"
         />
         <div className="relative z-10">
-          <Navbar />
           <Hero />
           <About />
           <Projects />
+          <Photography />
           <Experience />
           <Skills />
           <Contact />
-          <Footer />
         </div>
       </main>
+      <Footer />
     </>
   );
 }

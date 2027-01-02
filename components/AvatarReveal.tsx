@@ -12,8 +12,10 @@ export default function AvatarReveal(props: ImageProps) {
     if (!image) return;
 
     if (!("IntersectionObserver" in window)) {
-      setHasEnteredViewport(true);
-      return;
+      const frameId = window.requestAnimationFrame(() => {
+        setHasEnteredViewport(true);
+      });
+      return () => window.cancelAnimationFrame(frameId);
     }
 
     const observer = new IntersectionObserver(
@@ -33,6 +35,7 @@ export default function AvatarReveal(props: ImageProps) {
   return (
     <Image
       {...props}
+      alt={props.alt}
       ref={imageRef}
       className={`avatar-reveal ${props.className ?? ""} ${hasEnteredViewport ? "animate-avatar-rise" : ""}`}
     />

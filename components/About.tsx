@@ -7,7 +7,7 @@ export default function About() {
   return (
     <section
       id="about"
-      className=" px-8 py-6 xl:px-40 xl:py-9 lg:px-30 border-b border-border-sand md:px-15 md:py-8"
+      className="anchor-section px-8 py-6 xl:px-40 xl:py-9 lg:px-30 border-b border-border-sand md:px-15 md:py-8"
     >
       <SectionTitle text={"ABOUT ME"} />
       <h2 className="lg:px-6 font-barlowcondensed font-bold text-5xl tracking-tight pt-3 text-brown md:text-6xl lg:text-7xl md:w-160 lg:w-full ">
@@ -15,7 +15,7 @@ export default function About() {
       </h2>
       <div className="lg:px-6 text-brown font-manrope font-bold text-[1rem] md:text-xl pt-3 flex flex-col gap-2 pb-2 md:gap-3">
         <p>
-          I'm a full-stack developer focused on building practical and scalable
+          I&apos;m a full-stack developer focused on building practical and scalable
           web applications.
         </p>
         <p>
@@ -39,10 +39,12 @@ export default function About() {
           with my latest work.
         </p>
       </div>
-      <Link href={"Aswin-Sankar-Resume.pdf"} download target="_blank">
-        <button className=" flex items-center gap-2 text-brown pt-5 pb-2 text-lg font-extrabold font-manrope lg:pl-6 cursor-pointer hover:scale-101 active:scale-98 transition-all hover:text-tan">
-          <MdOutlineFileDownload size={25} /> DOWNLOAD RESUME
-        </button>
+      <Link
+        href="/Aswin-Sankar-Resume.pdf"
+        download
+        className="flex items-center gap-2 text-brown pt-5 pb-2 text-lg font-extrabold font-manrope lg:pl-6 cursor-pointer hover:scale-101 active:scale-98 transition-transform hover:text-tan"
+      >
+        <MdOutlineFileDownload size={25} aria-hidden="true" /> DOWNLOAD RESUME
       </Link>
     </section>
   );

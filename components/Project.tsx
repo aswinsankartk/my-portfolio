@@ -21,7 +21,7 @@ export default function Project({
   return (
     <div className="font-manrope lg:w-3xl lg:flex lg:flex-col">
       {demo ? (
-        <Link href={demo}>
+        <Link href={demo} aria-label={`Visit ${title} demo`}>
           <h3 className="font-barlowcondensed font-bold text-brown text-3xl md:text-4xl lg:text-5xl pt-4 lg:pt-0 flex items-center">
             <KineticTextReveal text={title} />{" "}
             <IoIosArrowDropright
@@ -56,10 +56,10 @@ export default function Project({
         href={`${repository}`}
         target="_blank"
         aria-label={`View ${title} project repository`}
-        className="w-44 flex gap-5 items-center pt-3 pb-4 md:mb-3 md:text-[1rem] font-black text-sm lg:text-lg text-tan hover:scale-101 active:scale-98 hover:text-brown transition-all"
+        className="w-44 flex gap-5 items-center pt-3 pb-4 md:mb-3 md:text-[1rem] font-black text-sm lg:text-lg text-tan hover:scale-101 active:scale-98 hover:text-brown transition-transform"
       >
-        <p>VIEW PROJECT</p>
-        <FaArrowRight className="cursor-pointer" />
+        <p>VIEW SOURCE</p>
+        <FaArrowRight aria-hidden="true" className="cursor-pointer" />
       </Link>
     </div>
   );

@@ -3,9 +3,6 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --breakpoint-xs: 480px;
-
-  --font-dmsans: var(--font-dmsans);
   --font-barlowcondensed: var(--font-barlowcondensed);
   --font-manrope: var(--font-manrope);
 
@@ -13,63 +10,29 @@
   --spacing-144: 36rem;
   --spacing-160: 40rem;
 
-  --text-25xl: 1.65rem;
-  --text-15xl: 1.4rem;
-
   --animate-menu-open: menu-open 200ms;
-  --animate-menu-close: menu-close 200ms;
-  --animate-theme-toggle-rotate: theme-toggle-rotate 200ms ease-in;
 
   --color-brown: hsl(38, 26%, 15%);
   --color-yellow: hsl(48, 100%, 52%);
-  --color-dark-yellow: hsl(48, 100%, 40%);
   --color-sand: hsl(41, 44%, 92%);
   --color-tan: hsl(36, 100%, 30%);
   --color-dark-sand: hsl(41, 44%, 88%);
-  --color-ash: hsl(0, 0%, 7%);
-  --color-dark-ash: hsl(0, 0%, 5%);
-  --color-muted: hsl(0, 0%, 93%);
-  --color-hover-muted: hsl(0, 0%, 70%);
   --color-border-sand: hsl(41, 44%, 85%);
-  --color-inset-dark: hsl(0, 0%, 10%);
-  --color-card: hsl(0, 0%, 9%);
-  --color-card-border: hsl(0, 0%, 15%);
 
   --color-selection-yellow: hsla(48, 100%, 52%, 0.7);
+  --color-photography-placeholder: #d5c3a5;
 }
 
 @keyframes menu-open {
   from {
     opacity: 0;
-    scale: var(--text-xs);
+    scale: 0.98;
     transform: translateX(10px);
   }
   to {
     opacity: 1;
-    scale: var(--text-4xl);
+    scale: 1;
     transform: translateX(0) translateY(0);
-  }
-}
-
-@keyframes menu-close {
-  from {
-    opacity: 1;
-    scale: var(--text-4xl);
-    transform: translateX(0);
-  }
-  to {
-    opacity: 0;
-    scale: var(--text-xs);
-    transform: translateX(10px) translateY(0);
-  }
-}
-
-@keyframes theme-toggle-rotate {
-  from {
-    transform: rotate(0);
-  }
-  to {
-    transform: rotate(360deg);
   }
 }
 
@@ -98,6 +61,129 @@
   display: inline-block;
   overflow: hidden;
   padding-bottom: 0.08em;
+}
+
+.photography-section {
+  overflow: hidden;
+  color: var(--color-brown);
+}
+
+.photography-inner {
+  max-width: 1510px;
+  margin: 0 auto;
+}
+
+.photography-heading-row {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0 0 34px;
+}
+
+.photography-link {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 1.25rem;
+  padding-bottom: 5px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 200ms ease, color 200ms ease;
+}
+
+.photography-link:hover {
+  color: var(--color-brown);
+  transform: scale(1.01);
+}
+
+.photography-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+}
+
+.photography-gallery {
+  display: flex;
+  overflow: hidden;
+  gap: 16px;
+}
+
+.photography-track,
+.photography-set {
+  display: flex;
+  flex: none;
+  gap: 16px;
+}
+
+.photography-track {
+  animation: photography-marquee 42s linear infinite;
+}
+
+.photography-track.is-paused {
+  animation-play-state: paused;
+}
+
+.photography-photo {
+  flex: none;
+  height: 390px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--color-photography-placeholder);
+}
+
+.photography-photo img {
+  display: block;
+  width: auto;
+  max-width: 75vw;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 550ms ease;
+}
+
+.photography-photo:hover img {
+  transform: scale(1.035);
+}
+
+@keyframes photography-marquee {
+  to { transform: translateX(calc(-50% - 8px)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photography-track,
+  .animate-menu-open {
+    animation: none;
+  }
+
+  .photography-photo img,
+  .photography-photo:hover img {
+    transition: none;
+    transform: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .photography-heading-row { align-items: start; flex-direction: column; gap: 10px; }
+  .photography-gallery,
+  .photography-track,
+  .photography-set { gap: 10px; }
+  .photography-track { animation-duration: 34s; }
+  .photography-photo { height: 310px; }
+  .photography-photo img { max-width: 78vw; }
+  .photography-photo img.photography-photo--fit-height { max-width: none; }
+}
+
+.anchor-section {
+  scroll-margin-top: 5rem;
+}
+
+.social-link {
+  position: relative;
+}
+
+.social-link::before {
+  position: absolute;
+  inset: -12px;
+  content: "";
 }
 
 .kinetic-text-reveal .kinetic-text-reveal__word {

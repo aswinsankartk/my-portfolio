@@ -5,7 +5,7 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="md:px-15 md:py-8 px-8 py-6 xl:px-40 xl:py-9 lg:px-30 lg:py-7 border-b border-border-sand transition-all"
+      className="anchor-section md:px-15 md:py-8 px-8 py-6 xl:px-40 xl:py-9 lg:px-30 lg:py-7 border-b border-border-sand"
     >
       <SectionTitle text={"SELECTED WORK"} />
       <div className="lg:px-6 flex flex-col gap-3 md:gap-5 lg:gap-6">
@@ -50,7 +50,7 @@ export default function Projects() {
             description={
               "A simple expense splitting app that helps friends track, split, and settle group expenses effortlessly with real-time balances."
             }
-            techs={["Node.js", "Express", "MongoDB", "JWT", "..."]}
+            techs={["Node.js", "Express", "MongoDB", "JWT"]}
             repository={"https://github.com/aswinsankartk/saldo"}
           />
           <ProjectPreview

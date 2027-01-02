@@ -15,10 +15,7 @@ export default function KineticTextReveal({ text }: KineticTextRevealProps) {
     const element = textRef.current;
     if (!element) return;
 
-    if (!("IntersectionObserver" in window)) {
-      setHasEnteredViewport(true);
-      return;
-    }
+    if (!("IntersectionObserver" in window)) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
