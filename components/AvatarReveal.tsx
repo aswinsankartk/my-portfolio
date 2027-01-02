@@ -11,7 +11,7 @@ export default function AvatarReveal(props: ImageProps) {
     const image = imageRef.current;
     if (!image) return;
 
-    if (!("IntersectionObserver" in window)) {
+    if (!Reflect.has(window, "IntersectionObserver")) {
       const frameId = window.requestAnimationFrame(() => {
         setHasEnteredViewport(true);
       });
